@@ -67,10 +67,20 @@ mac:
   # ("is damaged and can't be opened").
   identity: '-'
   extendInfo:
-    - NSCameraUsageDescription: Application requests access to the device's camera.
-    - NSMicrophoneUsageDescription: Application requests access to the device's microphone.
-    - NSDocumentsFolderUsageDescription: Application requests access to the user's Documents folder.
-    - NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
+    # A map, not a list: electron-builder writes a list into Info.plist as
+    # entries named 0, 1, 2 and macOS never sees the strings.
+    NSLocalNetworkUsageDescription: >-
+      Presentation Commander Client connects to the Master Server and sends NDI
+      video to other machines on your network.
+    NSAppleEventsUsageDescription: >-
+      Presentation Commander Client opens and controls decks in Keynote and
+      PowerPoint, and can set the current slide as your desktop wallpaper.
+    NSDocumentsFolderUsageDescription: >-
+      Presentation Commander Client opens decks and saves presenter notes beside
+      them.
+    NSDownloadsFolderUsageDescription: >-
+      Presentation Commander Client opens decks and saves presenter notes beside
+      them.
   notarize: false
   target:
     - target: dmg

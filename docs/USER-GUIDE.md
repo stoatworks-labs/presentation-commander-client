@@ -85,8 +85,8 @@ notes together.
 enumerated through macOS's window-level capture sources, because they sit above the level that
 query reads. So pick the display the deck is on and crop if you need to.
 
-This needs **Screen Recording permission** on macOS. Grant it in System Settings → Privacy &
-Security → Screen Recording, and restart the app.
+This needs **Screen Recording permission** on macOS. Click **Open Settings…** beside the NDI
+toggle, turn the app on under Privacy & Security → Screen Recording, and restart the app.
 
 On Windows it's offered for PowerPoint as well. I've only run it there in a Parallels VM, where
 Chromium's newer capture call failed and the app fell back to the older one.
@@ -98,9 +98,9 @@ The app talks to a **currently-open document** in Keynote or PowerPoint itself, 
 AppleScript/JXA on macOS and PowerShell COM on Windows. Open the deck in Keynote or PowerPoint
 first, then connect.
 
-**macOS will ask for Automation permission** the first time (System Settings → Privacy &
-Security → Automation). If you deny it, the bridge fails in ways that make the deck look
-empty. Grant it, and grant Screen Recording too if you want live capture.
+**macOS will ask for Automation permission** the first time you open a deck (System Settings →
+Privacy & Security → Automation). If you deny it, no deck opens; try again and the app tells you
+which switch to turn on. Grant it, and grant Screen Recording too if you want live capture.
 
 Things worth knowing:
 
@@ -163,6 +163,9 @@ What that difference means in practice:
 
 ## Remote control
 ### From the Master Server
+
+On macOS the app asks for **Local Network** access the first time it opens. It needs it to reach
+the server and to send NDI to other machines.
 
 Connect to the [Master Server](https://github.com/stoatworks-labs/presentation-commander-server)'s
 hub at `ws://<host>:9800`. The app registers by name, streams slide position and notes, and
@@ -232,7 +235,7 @@ refusal is a silent no-op, not an error.
 | **Notes garbled / non-ASCII wrong** | Read `notes-utf8` (blob) rather than `notes` (string) ([API.md: OSC control](API.md#1-osc-control)). |
 | **Server link silently stopped working** | It dropped and there is no auto-reconnect ([Remote control](#remote-control)). |
 | **Two laptops show as one on the server** | They registered with the same name ([Remote control](#remote-control)). |
-| **Keynote/PowerPoint bridge acts like the deck is empty** | macOS Automation permission was denied ([Driving Keynote and PowerPoint](#driving-keynote-and-powerpoint)). |
+| **Keynote/PowerPoint deck does not open** | macOS Automation permission was denied ([Driving Keynote and PowerPoint](#driving-keynote-and-powerpoint)). |
 | **Live capture is black or stalls** | Screen Recording permission, or the wrong display picked. Capture is per-display, not per-window ([NDI output](#ndi-output)). |
 | **PowerPoint deck loads slowly on macOS, clipboard keeps changing** | Expected — frames come one at a time through the clipboard because bulk export is a silent no-op there ([Driving Keynote and PowerPoint](#driving-keynote-and-powerpoint)). |
 | **Sections changed mid-show and didn't update** | They're read once at open ([Driving Keynote and PowerPoint](#driving-keynote-and-powerpoint)). |
@@ -247,8 +250,8 @@ refusal is a silent no-op, not an error.
 
 ## Before a show
 1. Pick the source type carefully ([Choose your source first — the capabilities differ](#choose-your-source-first--the-capabilities-differ)). PDF if you can.
-2. Grant macOS **Automation** and **Screen Recording** permissions and restart, if you need
-   Keynote/PowerPoint or live capture ([Driving Keynote and PowerPoint](#driving-keynote-and-powerpoint)).
+2. Grant macOS **Local Network**, and **Automation** and **Screen Recording** if you need
+   Keynote/PowerPoint or live capture, then restart ([Driving Keynote and PowerPoint](#driving-keynote-and-powerpoint)).
 3. Open the deck in its app *first*, then connect the bridge.
 4. Check the notes came across, especially on a deck with hidden slides ([Presenter notes](#presenter-notes)).
 5. Give the machine a distinct name before connecting to the server ([Remote control](#remote-control)).

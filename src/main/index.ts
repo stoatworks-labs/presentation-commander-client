@@ -1,7 +1,8 @@
-import { app, shell, BrowserWindow, ipcMain, dialog, screen } from 'electron'
+import { app, shell, BrowserWindow, desktopCapturer, ipcMain, dialog, screen } from 'electron'
 import { join, extname } from 'path'
 import { readFile, writeFile } from 'fs/promises'
 import os from 'os'
+import { execFile } from 'child_process'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { serverLink } from './services/serverLink'
@@ -22,6 +23,8 @@ import type { ProgramOutState, LaserPosition } from '../shared/programOut'
 import type { OscArg, OscConfig } from '../shared/osc'
 import { collectDiagnostics, init as initDiag, say } from './diag/index.js'
 import { installElectronDiagnostics } from './diag/electron.js'
+import { localNetworkState } from './local-network'
+import { checkPermissionsAtLaunch } from './permissions'
 
 // Before anything that can fail, so a failure during startup is logged and
 // captured like any other. An Electron app is several processes, so the
@@ -278,6 +281,42 @@ function openProgramOut(displayId?: number): void {
   owner.webContents.send('program-out:open-changed', true)
 }
 
+/**
+ * macOS asks the first time this app controls another one. Once refused it never
+ * asks again, and the deck just looks empty, so say why. The bundle identifier is
+ * looked up because Keynote has two: com.apple.iWork.Keynote and, on newer
+ * versions, com.apple.Keynote.
+ */
+function explainRefusal(error: unknown, appName: string, why: string): never {
+  if (process.platform === 'darwin' && String(error).includes('-1743')) {
+    execFile('osascript', ['-e', `id of application "${appName}"`], (failed, id) => {
+      if (failed) return
+      checkPermissionsAtLaunch([
+        { kind: 'automation', why, target: id.trim(), targetName: appName }
+      ])
+    })
+  }
+  throw error
+}
+
+const openKeynote = (filePath: string): ReturnType<typeof keynoteBridge.open> =>
+  keynoteBridge
+    .open(filePath)
+    .catch((err) =>
+      explainRefusal(err, 'Keynote', 'Without it, no Keynote deck can be opened or controlled.')
+    )
+
+const openPowerPoint = (filePath: string): ReturnType<typeof powerpointBridge.open> =>
+  powerpointBridge
+    .open(filePath)
+    .catch((err) =>
+      explainRefusal(
+        err,
+        'Microsoft PowerPoint',
+        'Without it, no PowerPoint deck can be opened or controlled.'
+      )
+    )
+
 app.whenReady().then(() => {
   electronApp.setAppUserModelId('com.presentationcommander.client')
 
@@ -286,6 +325,15 @@ app.whenReady().then(() => {
   })
 
   createWindow()
+  mainWindow?.once('show', () =>
+    checkPermissionsAtLaunch([
+      {
+        kind: 'local-network',
+        why: 'Without it, this app cannot reach the Master Server or send NDI to other machines.',
+        probe: localNetworkState
+      }
+    ])
+  )
 
   // These listeners live for the app's whole lifetime, not for any one
   // window — they read the current module-level mainWindow (reassigned by
@@ -340,11 +388,14 @@ app.whenReady().then(() => {
   ipcMain.handle('screen-capture:permission-status', () =>
     screenCaptureService.getPermissionStatus()
   )
-  ipcMain.handle('screen-capture:open-permission-settings', () =>
-    shell.openExternal(
+  ipcMain.handle('screen-capture:open-permission-settings', async () => {
+    // Until it has looked at the screen once, the app is not in the list that
+    // Settings is about to show.
+    await desktopCapturer.getSources({ types: ['screen'] }).catch(() => [])
+    await shell.openExternal(
       'x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture'
     )
-  )
+  })
 
   ipcMain.handle('system:info', () => ({
     hostname: os.hostname().replace(/\.local$/, ''),
@@ -369,7 +420,7 @@ app.whenReady().then(() => {
     })
     if (result.canceled || result.filePaths.length === 0) return null
     const filePath = result.filePaths[0]
-    const opened = await keynoteBridge.open(filePath)
+    const opened = await openKeynote(filePath)
     return { filePath, ...opened }
   })
   ipcMain.handle('keynote:goto', (_e, page: number) => keynoteBridge.goTo(page))
@@ -382,7 +433,7 @@ app.whenReady().then(() => {
     })
     if (result.canceled || result.filePaths.length === 0) return null
     const filePath = result.filePaths[0]
-    const opened = await powerpointBridge.open(filePath)
+    const opened = await openPowerPoint(filePath)
     return { filePath, ...opened }
   })
   ipcMain.handle('powerpoint:goto', (_e, page: number) => powerpointBridge.goTo(page))
@@ -538,11 +589,11 @@ app.whenReady().then(() => {
         return { kind: 'pdf' as const, filePath, data: data.toString('base64') }
       }
       if (ext === '.key') {
-        const opened = await keynoteBridge.open(filePath)
+        const opened = await openKeynote(filePath)
         return { kind: 'keynote' as const, filePath, ...opened }
       }
       if (ext === '.pptx' || ext === '.ppt') {
-        const opened = await powerpointBridge.open(filePath)
+        const opened = await openPowerPoint(filePath)
         return { kind: 'powerpoint' as const, filePath, ...opened }
       }
       return null
