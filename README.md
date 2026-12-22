@@ -22,19 +22,19 @@ driven over its own OSC control surface. It's running standalone here, not paire
 
 ## Download
 
-**[v1.3.3](https://github.com/stoatworks-labs/presentation-commander-client/releases/tag/v1.3.3)** — prebuilt for macOS, Windows and Linux. Pick your platform:
+**[v1.3.5](https://github.com/stoatworks-labs/presentation-commander-client/releases/tag/v1.3.5)** — prebuilt for macOS, Windows and Linux. Pick your platform:
 
 <details>
 <summary><b>macOS</b> — Apple Silicon, Intel</summary>
 
 | Build | Download | Size |
 | --- | --- | --- |
-| Apple Silicon · .dmg disk image | [`presentation-commander-client-1.3.3-arm64.dmg`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.3/presentation-commander-client-1.3.3-arm64.dmg) | 154 MB |
-| Intel · .dmg disk image | [`presentation-commander-client-1.3.3-x64.dmg`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.3/presentation-commander-client-1.3.3-x64.dmg) | 161 MB |
-| Apple Silicon · .pkg installer | [`presentation-commander-client-1.3.3-macos-arm64.pkg`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.3/presentation-commander-client-1.3.3-macos-arm64.pkg) | 154 MB |
-| Intel · .pkg installer | [`presentation-commander-client-1.3.3-macos-x64.pkg`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.3/presentation-commander-client-1.3.3-macos-x64.pkg) | 161 MB |
-| Apple Silicon · .zip archive | [`Presentation.Commander.Client-1.3.3-arm64-mac.zip`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.3/Presentation.Commander.Client-1.3.3-arm64-mac.zip) | 154 MB |
-| Intel · .zip archive | [`Presentation.Commander.Client-1.3.3-mac.zip`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.3/Presentation.Commander.Client-1.3.3-mac.zip) | 161 MB |
+| Apple Silicon · .dmg disk image | [`presentation-commander-client-1.3.5-arm64.dmg`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.5/presentation-commander-client-1.3.5-arm64.dmg) | 154 MB |
+| Intel · .dmg disk image | [`presentation-commander-client-1.3.5-x64.dmg`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.5/presentation-commander-client-1.3.5-x64.dmg) | 161 MB |
+| Apple Silicon · .pkg installer | [`presentation-commander-client-1.3.5-macos-arm64.pkg`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.5/presentation-commander-client-1.3.5-macos-arm64.pkg) | 154 MB |
+| Intel · .pkg installer | [`presentation-commander-client-1.3.5-macos-x64.pkg`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.5/presentation-commander-client-1.3.5-macos-x64.pkg) | 161 MB |
+| Apple Silicon · .zip archive | [`Presentation.Commander.Client-1.3.5-arm64-mac.zip`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.5/Presentation.Commander.Client-1.3.5-arm64-mac.zip) | 154 MB |
+| Intel · .zip archive | [`Presentation.Commander.Client-1.3.5-mac.zip`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.5/Presentation.Commander.Client-1.3.5-mac.zip) | 161 MB |
 
 </details>
 
@@ -43,9 +43,9 @@ driven over its own OSC control surface. It's running standalone here, not paire
 
 | Build | Download | Size |
 | --- | --- | --- |
-| x64 · .exe installer | [`presentation-commander-client-1.3.3-x64-setup.exe`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.3/presentation-commander-client-1.3.3-x64-setup.exe) | 145 MB |
-| x64 · portable .exe | [`presentation-commander-client-1.3.3-x64-portable.exe`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.3/presentation-commander-client-1.3.3-x64-portable.exe) | 129 MB |
-| .zip archive | [`Presentation.Commander.Client-1.3.3-win.zip`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.3/Presentation.Commander.Client-1.3.3-win.zip) | 187 MB |
+| x64 · .exe installer | [`presentation-commander-client-1.3.5-x64-setup.exe`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.5/presentation-commander-client-1.3.5-x64-setup.exe) | 145 MB |
+| x64 · portable .exe | [`presentation-commander-client-1.3.5-x64-portable.exe`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.5/presentation-commander-client-1.3.5-x64-portable.exe) | 129 MB |
+| .zip archive | [`Presentation.Commander.Client-1.3.5-win.zip`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.5/Presentation.Commander.Client-1.3.5-win.zip) | 188 MB |
 
 </details>
 
@@ -54,9 +54,9 @@ driven over its own OSC control surface. It's running standalone here, not paire
 
 | Build | Download | Size |
 | --- | --- | --- |
-| x64 · .deb package (Debian/Ubuntu) | [`presentation-commander-client_1.3.3_amd64.deb`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.3/presentation-commander-client_1.3.3_amd64.deb) | 132 MB |
-| x64 · .rpm package (Fedora/RHEL) | [`presentation-commander-client-1.3.3.x86_64.rpm`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.3/presentation-commander-client-1.3.3.x86_64.rpm) | 110 MB |
-| x64 · AppImage | [`presentation-commander-client-1.3.3-x86_64.AppImage`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.3/presentation-commander-client-1.3.3-x86_64.AppImage) | 163 MB |
+| x64 · .deb package (Debian/Ubuntu) | [`presentation-commander-client_1.3.5_amd64.deb`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.5/presentation-commander-client_1.3.5_amd64.deb) | 132 MB |
+| x64 · .rpm package (Fedora/RHEL) | [`presentation-commander-client-1.3.5.x86_64.rpm`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.5/presentation-commander-client-1.3.5.x86_64.rpm) | 110 MB |
+| x64 · AppImage | [`presentation-commander-client-1.3.5-x86_64.AppImage`](https://github.com/stoatworks-labs/presentation-commander-client/releases/download/v1.3.5/presentation-commander-client-1.3.5-x86_64.AppImage) | 163 MB |
 
 </details>
 
