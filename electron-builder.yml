@@ -59,6 +59,11 @@ nsis:
 portable:
   artifactName: ${name}-${version}-${arch}-portable.${ext}
 mac:
+  # pdfjs-dist's optional canvas for Node. pdf.js only runs in the renderer
+  # here, which has a real canvas, so nothing loads it; npm installs it for the
+  # build machine's architecture alone, which put an arm64 copy in the x64 app.
+  files:
+    - '!**/node_modules/@napi-rs/**'
   entitlements: build/entitlements.mac.plist
   entitlementsInherit: build/entitlements.mac.plist
   # Ad-hoc sign every target. Without this electron-builder skips signing
