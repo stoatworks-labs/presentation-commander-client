@@ -12,7 +12,7 @@
 window.STOATWORKS_ABOUT = Object.assign({
   "name": "Presentation Commander \u2014 Client",
   "slug": "presentation-commander-client",
-  "version": "v1.3.4",
+  "version": "v1.3.5",
   "hook": "A presenter for the stage laptop",
   "licence": "MIT",
   "guide": "https://stoatworks-labs.com/software/presentation-commander-client/guide/",
